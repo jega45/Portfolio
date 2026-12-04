@@ -659,50 +659,98 @@
       color: #777173;
     }
 
+    /* Project visual: shared browser preview */
+    .project-visual--preview {
+      padding: 46px 26px 40px;
+    }
+    .project-preview {
+      z-index: 1;
+      width: min(100%, 490px);
+      max-height: 100%;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--preview-border, rgba(255, 255, 255, 0.2));
+      background: #141210;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+    .project-preview-bar {
+      height: 24px;
+      flex-shrink: 0;
+      background: var(--preview-bar-bg, #181417);
+      border-bottom: 1px solid var(--preview-bar-border, rgba(255, 255, 255, 0.12));
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0 10px;
+    }
+    .project-preview-bar i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #9b3a42;
+    }
+    .project-preview-bar i:nth-child(2) {
+      background: #c99b42;
+    }
+    .project-preview-bar i:nth-child(3) {
+      background: #5c7655;
+    }
+    .project-preview-logo {
+      width: 13px;
+      height: 13px;
+      margin-left: 6px;
+      object-fit: contain;
+      flex-shrink: 0;
+      color: var(--preview-label-color, #c8b68c);
+    }
+    .project-preview-bar span {
+      font: 7px var(--mono);
+      letter-spacing: 0.08em;
+      color: var(--preview-label-color, #c8b68c);
+      margin-left: 2px;
+    }
+    .project-preview > img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      flex: 1;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover .project-preview > img {
+      transform: scale(1.025);
+    }
+    @media (max-width: 680px) {
+      .project-visual--preview {
+        padding: 38px 16px 34px;
+      }
+      .project-preview {
+        width: min(100%, 340px);
+      }
+    }
+
     /* Project visual: Event Hub */
     .event-visual {
       background: linear-gradient(130deg, #161012, #0e0d0f);
-    }
-    .event-mark {
-      font-size: 74px;
-      font-weight: 800;
-      letter-spacing: -0.12em;
-      z-index: 1;
-      color: #f2eeee;
-    }
-    .event-mark span {
-      color: var(--red);
-      font-family: Georgia, serif;
-      font-style: italic;
-    }
-    .event-bars {
-      display: flex;
-      gap: 5px;
-      align-items: end;
-      position: absolute;
-      bottom: 38px;
-      right: 40px;
-      height: 40px;
-      opacity: 0.6;
-    }
-    .event-bars i {
-      width: 3px;
-      background: var(--red);
-      height: 35%;
-      animation: bar 0.9s ease-in-out infinite alternate;
-    }
-    .event-bars i:nth-child(2n) {
-      height: 80%;
-      animation-delay: 0.2s;
-    }
-    .event-bars i:nth-child(3n) {
-      height: 56%;
-      animation-delay: 0.4s;
+      --preview-border: rgba(213, 45, 55, 0.34);
+      --preview-bar-bg: #171114;
+      --preview-bar-border: rgba(213, 45, 55, 0.2);
+      --preview-label-color: #e6c670;
     }
 
     /* Project visual: HoneyDo */
     .honey-visual {
       background: linear-gradient(140deg, #171712, #0c0d0c);
+      --preview-border: rgba(223, 183, 101, 0.34);
+      --preview-bar-bg: #1b1814;
+      --preview-bar-border: rgba(223, 183, 101, 0.18);
+      --preview-label-color: #c8b68c;
     }
     .honey-visual::before {
       background: radial-gradient(
@@ -710,48 +758,6 @@
         rgba(187, 142, 53, 0.22),
         transparent 68%
       );
-    }
-    .honey-card {
-      z-index: 1;
-      width: 205px;
-      height: 125px;
-      border: 1px solid rgba(223, 183, 101, 0.3);
-      background: rgba(26, 25, 20, 0.9);
-      padding: 20px 23px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .honey-symbol {
-      color: #d5ae60;
-      font-size: 20px;
-      position: absolute;
-      right: 20px;
-      top: 13px;
-    }
-    .honey-card b {
-      font-size: 21px;
-      letter-spacing: -0.05em;
-      margin-top: 9px;
-    }
-    .honey-card small {
-      font: 7px var(--mono);
-      letter-spacing: 0.12em;
-      color: #9c8e69;
-    }
-    .honey-pills {
-      display: flex;
-      gap: 5px;
-      margin-top: 16px;
-    }
-    .honey-pills i {
-      height: 5px;
-      width: 34px;
-      background: #8c743f;
-      opacity: 0.65;
-    }
-    .honey-pills i:nth-child(2) {
-      width: 52px;
     }
 
     /* Project visual: Java terminal */
@@ -3066,10 +3072,16 @@
 
       <div class="project-grid">
         <article class="project-card project-featured">
-          <div class="project-visual event-visual">
+          <div class="project-visual event-visual project-visual--preview">
             <span class="visual-index">01 / REAL-TIME SYSTEMS</span>
-            <div class="event-mark">E<span>H</span></div>
-            <div class="event-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <figure class="project-preview">
+              <div class="project-preview-bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <svg class="project-preview-logo" viewBox="0 0 16 16" fill="currentColor"><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5z"/><path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5M1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4z"/></svg>
+                <span>EventHub · index.html</span>
+              </div>
+              <img src="assets/eventhub-page.png" alt="EventHub real-time event discovery and booking platform page" loading="lazy">
+            </figure>
             <span class="visual-caption">DISCOVER · BOOK · CONNECT</span>
           </div>
           <div class="project-info">
@@ -3091,14 +3103,16 @@
         </article>
 
         <article class="project-card">
-          <div class="project-visual honey-visual">
+          <div class="project-visual honey-visual project-visual--preview">
             <span class="visual-index">02 / MARKETPLACE</span>
-            <div class="honey-card">
-              <span class="honey-symbol">✳</span>
-              <b>HoneyDo</b>
-              <small>HOME SERVICES, MADE SIMPLE</small>
-              <div class="honey-pills"><i></i><i></i><i></i></div>
-            </div>
+            <figure class="project-preview">
+              <div class="project-preview-bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <img class="project-preview-logo" src="assets/honeydo-mark.svg" alt="">
+                <span>HoneyDo · dashboard.html</span>
+              </div>
+              <img src="assets/honeydo-page.png" alt="HoneyDo home-services marketplace dashboard page" loading="lazy">
+            </figure>
             <span class="visual-caption">FIND · BOOK · FEEL AT HOME</span>
           </div>
           <div class="project-info">

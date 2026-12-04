@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 205" role="img" aria-labelledby="title">
+  <title id="title">HoneyDo home services mark</title>
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD15A"/>
+      <stop offset="1" stop-color="#E4A011"/>
+    </linearGradient>
+    <linearGradient id="honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFD15A"/>
+      <stop offset="1" stop-color="#F0A91C"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M91 17c-38 0-65 28-65 63 0 43 65 112 65 112s65-69 65-112c0-35-27-63-65-63z" fill="url(#pin)"/>
+    <path d="m53 81 38-32 38 32" fill="none" stroke="#25243A" stroke-width="10"/>
+    <path d="M63 78v43h56V78M82 121V94a9 9 0 0 1 18 0v27" fill="none" stroke="#25243A" stroke-width="9"/>
+    <circle cx="145" cy="132" r="25" fill="#25243A" stroke="#fff" stroke-width="5"/>
+    <path d="m134 132 8 8 15-17" fill="none" stroke="#FFD15A" stroke-width="6"/>
+    <path d="m19 146 8-5 8 5v10l-8 5-8-5zM4 169l7-4 7 4v8l-7 4-7-4z" fill="url(#honey)" stroke="none"/>
+  </g>
+</svg>
